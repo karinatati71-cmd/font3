@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alquiler Vestidos Lyda</title>
+    <style>
+        /* Estilos CSS integrados */
+        body {
+            background-color: #010100e3;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #E3B822;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        /* Encabezado y Navegación */
+        header {
+            background: #E3B822;
+            color: #f80707b5;
+            padding: 1rem 0;
+            border-bottom: #ff0000 1px solid;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .logo {
+            float: left;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #000;
+        
+        }
+
+        header nav {
+            float: right;
+            display: inline;
+            
+        }
+
+        header nav ul li {
+            color: #E3B822;
+            
+            margin: 0px;
+            padding: 0;
+            display: inline;
+        }
+
+        header nav ul li {
+            margin-left: 30px;
+            
+        }
+
+        header nav ul li a {
+            padding: 2px;
+            background-color: #000;
+            color: #E3B822;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        header nav ul li a:hover {
+            color: #f1eeef;
+        }
+
+        /* Sección Hero */
+        .hero{
+            background: url(img/banner.gif) no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #000000;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0);
+        }
+
+        .hero-content {
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .btn {
+            background: #E3B822;
+            color: #000;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #edede3;
+        }
+
+        /* Secciones Generales */
+        section {
+            padding: 50px 0;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #E3B822 ;
+            margin-bottom: 40px;
+        }
+
+        /* Historia de la Empresa */
+        .historia table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        .historia td {
+            padding: 20px;
+            vertical-align: top;
+        }
+
+        .historia img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Productos */
+        .productos table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        .productos th, .productos td {
+            padding: 20px;
+            border: 1px solid #ddd;
+        }
+
+        .productos img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* Galería */
+        .galeria table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .galeria td {
+            padding: 5px;
+            text-align: center;
+        }
+
+        .galeria img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .galeria img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Formulario de Contacto */
+        .contacto form {
+            max-width: 600px;
+            margin: auto;
+            background: #E3B822;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .contacto .form-group {
+            margin-bottom: 20px;
+        }
+
+        .contacto label {
+            color: #000;
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .contacto input[type="text"],
+        .contacto input[type="email"],
+        .contacto input[type="tel"],
+        .contacto textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #000000;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        .contacto textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .contacto button[type="submit"] {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #000;
+            color: #E3B822;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .contacto button[type="submit"]:hover {
+            background: #fcfcfb;
+        }
+
+        /* Pie de página */
+        footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <img src="img/logo1-removebg-preview.png" alt="logo de la empresa" width="100px" class="logo"> 
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="empresa.html">Empresa</a></li>
+                    <li><a href="producto.html">Servicios</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+           
+            <a href="#servicios" class="btn">Ver Colección</a>
+        </div>
+    </section>
+
+    <section id="empresa" class="historia">
+        <div class="container">
+            <h2>Nuestra Historia</h2>
+            <table>
+                <tr>
+                    <td>
+                        <img src="img/imagenluda10.jfif" alt="Historia de la Empresa">
+                    </td>
+                    <td>
+                        <p>En **Alquiler Vestidos Lyda**, creemos que cada ocasión especial merece un vestido extraordinario. Nuestra empresa nació de la pasión por la moda y el deseo de hacer que los sueños se hagan realidad, ofreciendo vestidos de alta calidad y diseño exclusivo a precios accesibles. Con años de experiencia en la industria, hemos ayudado a innumerables novias y quinceañeras a brillar en sus días más importantes.</p>
+                        <p>Nos enorgullece ofrecer un servicio personalizado, donde cada cliente se siente valorado y escuchado. Nuestro objetivo es que encuentres el vestido perfecto que no solo te haga lucir increíble, sino que también te haga sentir segura y hermosa. ¡Ven y descubre la magia de nuestros diseños!</p>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section id="servicios" class="productos">
+        <div class="container">
+            <h2>Nuestros Vestidos</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Imagen del Vestido</th>
+                        <th>Descripción del Producto</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><img src="img/vestidodenovia.jfif" alt="Vestido de Boda"></td>
+                        <td>
+                            <h3>Vestido de Novia "Elegancia Pura"</h3>
+                            <p>Vestido de novia corte princesa, con detalles de encaje y pedrería. Ideal para una ceremonia de ensueño.</p>
+                        </td>
+                        <td><a href="https://wa.me/3218656405?text=Hola, me interesa el Vestido de Novia 'Elegancia Pura'" class="btn" target="_blank">Comprar por WhatsApp</a></td>
+                    </tr>
+                    <tr>
+                        <td><img src="img/vestidode15.jfif" alt="Vestido de 15 Años"></td>
+                        <td>
+                            <h3>Vestido de 15 Años "Sueños de Fantasía"</h3>
+                            <p>Magnífico vestido de 15 años en color rosa pastel, con falda voluminosa y brillo sutil.</p>
+                        </td>
+                        <td><a href="https://wa.me/3218656405?text=Hola, me interesa el Vestido de 15 Años 'Sueños de Fantasía'" class="btn" target="_blank">Comprar por WhatsApp</a></td>
+                    </tr>
+                    <tr>
+                        <td><img src="img/vestidofiesta.jfif" alt="Vestido de Fiesta"></td>
+                        <td>
+                            <h3>Vestido de Coctel "Noche de Estrellas"</h3>
+                            <p>Elegante vestido de fiesta corto, perfecto para eventos formales o cocteles.</p>
+                        </td>
+                        <td><a href="https://wa.me/3218656405?text=Hola, me interesa el Vestido de Coctel 'Noche de Estrellas'" class="btn" target="_blank">Comprar por WhatsApp</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="galeria" class="galeria">
+        <div class="container">
+            <h2>Nuestra Galería</h2>
+            <table>
+                <tr>
+                    <td><img src="img/imagenlyda1.jfif" alt="Vestido 1"></td>
+                    <td><img src="img/imagenlyda2.jfif" alt="Vestido 2"></td>
+                    <td><img src="img/imagenlyda3.jfif" alt="Vestido 3"></td>
+                </tr>
+                <tr>
+                    <td><img src="img/imagenlyda4.jfif" alt="Vestido 4"></td>
+                    <td><img src="img/imagenlyda5.jfif" alt="Vestido 5"></td>
+                    <td><img src="img/imagenlyda6.jfif" alt="Vestido 6"></td>
+                </tr>
+                <tr>
+                    <td><img src="img/imagenlyda7.jfif" alt="Vestido 7"></td>
+                    <td><img src="img/imagenlyda8.jfif" alt="Vestido 8"></td>
+                    <td><img src="img/imagenluda9.jfif" alt="Vestido 9"></td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+     <section id="contacto" class="contacto">
+        <div class="container">
+            <h2>Contáctanos</h2>
+            <form action="#" method="post">
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" name="telefono" required>
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje:</label>
+                    <textarea id="mensaje" name="mensaje" required></textarea>
+                </div>
+                <button type="submit">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Alquiler Vestidos Lyda. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

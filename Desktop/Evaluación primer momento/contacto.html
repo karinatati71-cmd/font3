@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alquiler Vestidos Lyda</title>
+    <style>
+        /* Estilos CSS integrados */
+        body {
+            background-color: #010100e3;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #E3B822;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        /* Encabezado y Navegación */
+        header {
+            background: #E3B822;
+            color: #f80707b5;
+            padding: 1rem 0;
+            border-bottom: #ff0000 1px solid;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .logo {
+            float: left;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #000;
+        
+        }
+
+        header nav {
+            float: right;
+            display: inline;
+            
+        }
+
+        header nav ul li {
+            color: #E3B822;
+            
+            margin: 0px;
+            padding: 0;
+            display: inline;
+        }
+
+        header nav ul li {
+            margin-left: 30px;
+            
+        }
+
+        header nav ul li a {
+            padding: 2px;
+            background-color: #000;
+            color: #E3B822;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        header nav ul li a:hover {
+            color: #f1eeef;
+        }
+
+        /* Sección Hero */
+        .hero{
+            background: url(img/banner.gif) no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #000000;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0);
+        }
+
+        .hero-content {
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .btn {
+            background: #E3B822;
+            color: #000;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #edede3;
+        }
+
+        /* Secciones Generales */
+        section {
+            padding: 50px 0;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #E3B822 ;
+            margin-bottom: 40px;
+        }
+
+        /* Historia de la Empresa */
+        .historia table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        .historia td {
+            padding: 20px;
+            vertical-align: top;
+        }
+
+        .historia img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Productos */
+        .productos table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        .productos th, .productos td {
+            padding: 20px;
+            border: 1px solid #ddd;
+        }
+
+        .productos img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* Galería */
+        .galeria table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .galeria td {
+            padding: 5px;
+            text-align: center;
+        }
+
+        .galeria img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .galeria img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Formulario de Contacto */
+        .contacto form {
+            max-width: 600px;
+            margin: auto;
+            background: #E3B822;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .contacto .form-group {
+            margin-bottom: 20px;
+        }
+
+        .contacto label {
+            color: #000;
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .contacto input[type="text"],
+        .contacto input[type="email"],
+        .contacto input[type="tel"],
+        .contacto textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #000000;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        .contacto textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .contacto button[type="submit"] {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #000;
+            color: #E3B822;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .contacto button[type="submit"]:hover {
+            background: #fcfcfb;
+        }
+
+        /* Pie de página */
+        footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+        .mapa{
+            background-color: #E3B822;
+        
+        }
+        iframe{
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <img src="img/logo1-removebg-preview.png" alt="logo de la empresa" width="100px" class="logo"> 
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="empresa.html">Empresa</a></li>
+                    <li><a href="producto.html">Servicios</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="ubi">
+        <h2>¿Dónde encontrarnos?</h2>
+        Estamos Ubicados en El Carmen de Viboral y Rionegro
+        <hr>
+        <h2>El Carmen de viboral 🐍</h2>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63473.31162841132!2d-75.3940362804688!3d6.119667643821143!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e46a270ea2715c7%3A0x68f1477886b8f8bf!2sCancha%20municipal!5e0!3m2!1ses!2sco!4v1757193355106!5m2!1ses!2sco" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <h2>Rionegro 😌</h2>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.824555655427!2d-75.37572345864854!3d6.154246765903592!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e469f0ec58ca331%3A0x6ce48e875a6a7b07!2sCra.%2048%20%2351-36%2C%20Rionegro%2C%20Antioquia!5e0!3m2!1ses!2sco!4v1757191087356!5m2!1ses!2sco" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <hr>
+        <div class="container">
+             <section id="contacto" class="contacto">
+        <div class="container">
+            <h2>Contáctanos</h2>
+            <form action="#" method="post">
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" name="telefono" required>
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje:</label>
+                    <textarea id="mensaje" name="mensaje" required></textarea>
+                </div>
+                <button type="submit">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Alquiler Vestidos Lyda. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
