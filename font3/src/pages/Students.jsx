@@ -1,36 +1,44 @@
-import Header from '../components/Header';
-import Search from '../components/Search';
-import StudentTable from '../components/StudentTable';
-import Footer from '../components/Footer';
-import Nav from '../components/Nav';
+import Search from "../components/Search.jsx";
+import StudentTable from "../components/StudentTable.jsx";
+import MainLayout from "../layout/MainLayout.jsx";
+import Header from "../components/Header.jsx";
+import { getStudents } from "../services/studentService.js";
+import { useEffect, useState } from "react";
 
 function Students() {
-    const filterStudents = students.filter((student) => {
-        const searchTerm = searchQuery.toLowerCase();
-        return (
-            student.name.toLowerCase().includes(searchTerm) ||
-            student.email.toLowerCase().includes(searchTerm)
-        );
-    });
+  const [students, setStudents] = useState([]);
+  const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    const listStudents = async () => {
+      try {
+        const data = await getStudents();
+        setStudents(data);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    };
+    listStudents();
+  }, []);
+
+  const filteredStudents = students.filter(
+    (student) =>
+      student.first_name.toLowerCase().includes(search.toLowerCase()) ||
+      student.last_name.toLowerCase().includes(search.toLowerCase()) ||
+      student.email.toLowerCase().includes(search.toLowerCase()) ||
+      student.phone_number.toLowerCase().includes(search.toLowerCase())
+  );
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-100">
-      <header>
-        <Nav />
-      </header>
-      title="Estudiantes"
-      description="Gestión de estudiantes registrados en el sistema."
-      txtBtn="Agregar Estudiante"
-
-      <main className="flex-1 p-4 space-y-4">
-        <Search />
-        <StudentTable />
-      </main>
-
-      <footer className="mt-4">
-        <Footer />
-      </footer>
-    </div>
+    <MainLayout>
+      <Header title="Página de Estudiantes" description="Bienvenido al sistema de gestión de estudiantes" />
+      <Search
+        searchTerm={search}
+        onChange={(e) => setSearch(e.target.value)}
+        placeholder="Buscar estudiante..."
+      />
+      <StudentTable students={filteredStudents} />
+    </MainLayout>
   );
 }
 
